@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoom One — Know What You're Breathing</title>
+<meta name="description" content="Lab-grade genetic testing for your home air. Identifies mold, allergens, and pathogens at the species level. Join the Founder's Edition waitlist.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f1620;
+    --ink-75: rgba(15,22,32,0.75);
+    --ink-45: rgba(15,22,32,0.45);
+    --ink-15: rgba(15,22,32,0.15);
+    --bg: #f8f7f4;
+    --bg-2: #f1efe9;
+    --bg-dark: #0f1620;
+    --bg-dark-2: #171f2e;
+    --green: #2d7a4f;
+    --green-soft: rgba(45,122,79,0.1);
+    --green-border: rgba(45,122,79,0.25);
+    --amber: #c4872a;
+    --amber-soft: rgba(196,135,42,0.1);
+    --red: #c94040;
+    --white: #ffffff;
+    --border: rgba(15,22,32,0.1);
+    --border-dark: rgba(255,255,255,0.1);
+    --r: 12px;
+    --r-lg: 20px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    line-height: 1.15;
+    font-weight: 400;
+  }
+
+  em { font-style: italic; }
+
+  .inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .inner.narrow { max-width: 720px; }
+  .inner.wide { max-width: 1200px; }
+
+  .section { padding: 96px 0; }
+  .section.s-white { background: var(--white); }
+  .section.s-cream { background: var(--bg); }
+  .section.s-dark { background: var(--bg-dark); color: var(--white); }
+  .section.s-dark-2 { background: var(--bg-dark-2); color: var(--white); }
+  .section.s-tinted { background: var(--bg-2); }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 16px;
+  }
+  .eyebrow.light { color: rgba(45,122,79,0.75); }
+
+  .text-center { text-align: center; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: 0.05s; } .d2 { transition-delay: 0.15s; }
+  .d3 { transition-delay: 0.25s; } .d4 { transition-delay: 0.35s; }
+  .d5 { transition-delay: 0.45s; }
+
+  /* ─── BANNER ─── */
+  .banner {
+    background: var(--bg-dark);
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.06em;
+    padding: 11px 20px;
+  }
+  .banner strong { color: var(--white); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248,247,244,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; color: var(--ink); text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--ink-75);
+    text-decoration: none; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    border: none; border-radius: 99px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+    padding: 10px 22px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--green); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    padding: 80px 0 96px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: grid; grid-template-columns: 1fr 440px; gap: 64px;
+    align-items: center;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-soft); border: 1px solid var(--green-border);
+    border-radius: 99px; padding: 6px 14px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 24px;
+  }
+  .hero-kicker-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .hero h1 {
+    font-size: clamp(40px, 5.5vw, 62px);
+    color: var(--ink); margin-bottom: 22px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--ink-75); line-height: 1.65;
+    margin-bottom: 32px; max-width: 520px;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+  .hero-stat-item { display: flex; flex-direction: column; gap: 2px; }
+  .hero-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px; color: var(--ink); line-height: 1;
+  }
+  .hero-stat-label { font-size: 12px; color: var(--ink-45); font-weight: 500; }
+
+  /* Hero form card */
+  .hero-form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 36px 32px;
+    box-shadow: 0 4px 40px rgba(15,22,32,0.08), 0 1px 4px rgba(15,22,32,0.04);
+  }
+  .hero-form-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px; margin-bottom: 6px; color: var(--ink);
+  }
+  .hero-form-sub { font-size: 13px; color: var(--ink-45); margin-bottom: 24px; line-height: 1.5; }
+  .form-field { margin-bottom: 14px; }
+  .form-field label {
+    display: block; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-45);
+    margin-bottom: 6px;
+  }
+  .form-field input, .form-field select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; color: var(--ink);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .form-field input:focus, .form-field select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-soft);
+  }
+  .btn-primary {
+    width: 100%;
+    background: var(--ink); color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 600;
+    padding: 15px 24px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 4px;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover { background: var(--green); transform: translateY(-1px); }
+  .form-trust {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--ink-45);
+    margin-top: 14px; justify-content: center;
+  }
+  .form-trust svg { flex-shrink: 0; opacity: 0.5; }
+
+  /* ─── PROOF BAR ─── */
+  .proof-bar {
+    background: var(--ink);
+    padding: 0;
+    overflow: hidden;
+  }
+  .proof-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+    padding: 18px 0;
+  }
+  .proof-marquee:hover { animation-play-state: paused; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .proof-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 40px;
+    white-space: nowrap;
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .proof-item strong { color: var(--white); font-weight: 600; }
+  .proof-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 56px;
+    border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .problem-card {
+    background: var(--white);
+    padding: 36px 28px;
+    position: relative;
+  }
+  .problem-card + .problem-card { border-left: 1px solid var(--border); }
+  .problem-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: #fef2f2; border: 1px solid rgba(201,64,64,0.15);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; font-size: 20px;
+  }
+  .problem-card h4 { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 10px; }
+  .problem-card p { font-size: 14px; color: var(--ink-75); line-height: 1.65; }
+  .problem-gap-label {
+    display: inline-block; margin-top: 14px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--red); padding: 4px 10px; background: #fef2f2;
+    border-radius: 99px;
+  }
+
+  .problem-bridge {
+    text-align: center; margin-top: 64px;
+    max-width: 620px; margin-left: auto; margin-right: auto;
+  }
+  .problem-bridge p {
+    font-size: 20px; color: var(--ink-75); line-height: 1.6;
+  }
+  .problem-bridge p strong { color: var(--ink); font-weight: 600; }
+
+  /* ─── HOW IT WORKS ─── */
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+    margin-top: 64px;
+  }
+  .step { text-align: center; }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--green-soft); border: 1px solid var(--green-border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--green);
+    margin: 0 auto 20px;
+  }
+  .step h4 { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 10px; }
+  .step p { font-size: 14px; color: var(--ink-75); line-height: 1.65; }
+  .step-connector {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .step-connector::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    height: 1px; background: var(--border); z-index: 0;
+  }
+
+  /* Device mockup */
+  .device-wrap {
+    display: flex; justify-content: center; align-items: center;
+    margin-top: 72px; gap: 40px; flex-wrap: wrap;
+  }
+  .device-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 28px;
+    width: 280px;
+    box-shadow: 0 2px 20px rgba(15,22,32,0.06);
+  }
+  .device-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .device-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .device-name { font-weight: 600; font-size: 14px; }
+  .device-subtitle { font-size: 12px; color: var(--ink-45); }
+  .result-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-label { font-size: 13px; color: var(--ink-75); }
+  .result-val {
+    font-size: 12px; font-weight: 600; padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .result-val.clear { background: #ecfdf5; color: #065f46; }
+  .result-val.warn { background: #fffbeb; color: #92400e; }
+  .result-val.alert { background: #fef2f2; color: var(--red); }
+  .result-val.detected { background: #fef2f2; color: var(--red); }
+
+  .result-card-footer {
+    margin-top: 16px; padding: 14px;
+    background: var(--bg); border-radius: 8px;
+    font-size: 12px; color: var(--ink-75); line-height: 1.5;
+  }
+  .result-card-footer strong { color: var(--red); }
+
+  .sensor-card {
+    background: var(--bg-dark); color: var(--white);
+    border-radius: var(--r-lg); padding: 28px;
+    width: 240px;
+  }
+  .sensor-display {
+    text-align: center; padding: 20px 0 24px;
+  }
+  .sensor-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px; line-height: 1;
+    color: var(--white);
+  }
+  .sensor-unit { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+  .sensor-rows { border-top: 1px solid rgba(255,255,255,0.08); }
+  .sensor-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+  }
+  .sensor-row:last-child { border-bottom: none; }
+  .sensor-row .k { color: rgba(255,255,255,0.5); }
+  .sensor-row .v { color: var(--white); font-weight: 500; }
+  .sensor-row .v.ok { color: #4ade80; }
+  .sensor-row .v.warn { color: #fbbf24; }
+
+  /* ─── COMPARISON ─── */
+  .compare-table {
+    width: 100%; margin-top: 56px;
+    border-collapse: collapse; border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .compare-table th, .compare-table td {
+    padding: 16px 20px; text-align: center;
+    font-size: 14px; border-bottom: 1px solid var(--border);
+  }
+  .compare-table th {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    background: var(--bg-2); color: var(--ink-75);
+  }
+  .compare-table th.highlight { background: var(--ink); color: var(--white); }
+  .compare-table td.feature { text-align: left; font-weight: 500; color: var(--ink); }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td.highlight { background: rgba(45,122,79,0.04); }
+  .check { color: var(--green); font-size: 16px; font-weight: 700; }
+  .cross { color: var(--ink-45); font-size: 14px; }
+  .partial { color: var(--amber); font-size: 13px; font-weight: 600; }
+
+  /* ─── SOCIAL PROOF ─── */
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+    margin-top: 56px;
+  }
+  .testi-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 28px;
+  }
+  .testi-card blockquote {
+    font-size: 16px; color: var(--ink); line-height: 1.65;
+    font-style: italic; margin-bottom: 20px;
+  }
+  .testi-card blockquote strong { font-style: normal; color: var(--ink); }
+  .testi-attr { font-size: 13px; color: var(--ink-45); font-weight: 500; }
+  .testi-stars { color: var(--amber); font-size: 14px; margin-bottom: 12px; letter-spacing: 1px; }
+
+  /* ─── CREDIBILITY ─── */
+  .cred-row {
+    display: flex; gap: 48px; align-items: flex-start;
+    margin-top: 56px; flex-wrap: wrap;
+  }
+  .cred-text { flex: 1; min-width: 280px; }
+  .cred-text p { font-size: 16px; color: var(--ink-75); line-height: 1.7; margin-bottom: 16px; }
+  .cred-text p:last-child { margin-bottom: 0; }
+  .cred-stats {
+    display: flex; flex-direction: column; gap: 16px;
+    min-width: 220px;
+  }
+  .cred-stat {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--r); padding: 20px 24px;
+  }
+  .cred-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; color: var(--green); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .cred-stat-label { font-size: 13px; color: var(--ink-45); }
+
+  /* ─── FOUNDERS EDITION ─── */
+  .founders-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    align-items: center; margin-top: 56px;
+  }
+  .founders-text h2 { font-size: clamp(32px, 4vw, 48px); color: var(--white); margin-bottom: 20px; }
+  .founders-text p { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 24px; }
+  .perks { display: flex; flex-direction: column; gap: 12px; }
+  .perk {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; color: rgba(255,255,255,0.75);
+  }
+  .perk-icon {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--green); color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+
+  .founders-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--r-lg); padding: 36px 32px;
+  }
+  .founders-card .scarcity-bar {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px;
+  }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  .scarcity-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .progress-wrap { margin-bottom: 24px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--green); border-radius: 99px;
+    width: 34%; transition: width 1s ease;
+  }
+  .founders-form { display: flex; flex-direction: column; gap: 12px; }
+  .founders-form input {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 13px 16px;
+    font-family: 'Inter', sans-serif; font-size: 14px; color: var(--white);
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+  }
+  .founders-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .founders-form input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(45,122,79,0.2);
+  }
+  .btn-green {
+    background: var(--green); color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 600;
+    padding: 15px 24px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.01em; width: 100%;
+  }
+  .btn-green:hover { background: #256540; transform: translateY(-1px); }
+  .form-note { font-size: 12px; color: rgba(255,255,255,0.35); text-align: center; line-height: 1.5; }
+
+  /* ─── FAQ ─── */
+  .faq { margin-top: 48px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    padding: 20px 0; font-weight: 600; font-size: 16px;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    user-select: none;
+  }
+  .faq-q::after { content: "+"; font-size: 20px; color: var(--ink-45); transition: transform 0.2s; font-weight: 300; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a { font-size: 15px; color: var(--ink-75); line-height: 1.7; display: none; padding-bottom: 20px; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    text-align: center; padding: 96px 0;
+    background: var(--bg-dark);
+  }
+  .final-cta h2 { font-size: clamp(32px, 4.5vw, 52px); color: var(--white); margin-bottom: 16px; }
+  .final-cta p { font-size: 17px; color: rgba(255,255,255,0.55); margin-bottom: 40px; max-width: 520px; margin-left: auto; margin-right: auto; }
+  .final-form {
+    display: flex; gap: 12px; max-width: 440px; margin: 0 auto 16px;
+    flex-wrap: wrap;
+  }
+  .final-form input {
+    flex: 1; min-width: 200px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 14px 16px;
+    font-family: 'Inter', sans-serif; font-size: 14px; color: var(--white);
+    outline: none; transition: border-color 0.2s;
+  }
+  .final-form input::placeholder { color: rgba(255,255,255,0.35); }
+  .final-form input:focus { border-color: var(--green); }
+  .final-form button {
+    background: var(--green); color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+    padding: 14px 24px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s; white-space: nowrap;
+  }
+  .final-form button:hover { background: #25654a; transform: translateY(-1px); }
+  .final-note { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg-dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 32px 24px;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--white); }
+  .footer-logo span { color: var(--green); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+  /* ─── STICKY MOBILE BAR ─── */
+  .sticky-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    background: var(--white); border-top: 1px solid var(--border);
+    padding: 14px 20px; gap: 12px; align-items: center;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  }
+  .sticky-bar-info { flex: 1; }
+  .sticky-bar-info strong { font-size: 13px; font-weight: 700; color: var(--ink); display: block; }
+  .sticky-bar-info span { font-size: 12px; color: var(--ink-45); }
+  .sticky-bar-btn {
+    background: var(--ink); color: var(--white);
+    border: none; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+    padding: 12px 20px; cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: clamp(34px, 8vw, 48px); }
+    .problem-grid { grid-template-columns: 1fr; border-radius: var(--r-lg); }
+    .problem-card + .problem-card { border-left: none; border-top: 1px solid var(--border); }
+    .steps { grid-template-columns: 1fr; gap: 32px; }
+    .founders-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 13px; }
+    .compare-table th, .compare-table td { padding: 12px 14px; }
+    .nav-links { display: none; }
+    .device-wrap { flex-direction: column; align-items: center; gap: 20px; }
+    .sticky-bar { display: flex; }
+    .hero-stats { gap: 20px; }
+    .section { padding: 64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <strong>Founder's Edition:</strong> 500 units. Pre-orders open June 2026. Join the waitlist for priority access.
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">ho<span>o</span>m</a>
+    <div class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#compare">Why Hoom</a>
+      <a href="#proof">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="hero-left">
+      <div class="hero-kicker reveal d1">
+        <div class="hero-kicker-dot"></div>
+        Waitlist Open · Founder's Edition
+      </div>
+      <h1 class="reveal d2">Is your home<br>making you sick?</h1>
+      <p class="hero-sub reveal d3">
+        Hoom One uses lab-grade genetic testing to detect hidden mold, allergens, pathogens, and pests in your home. Not just "something is there." Exactly what it is.
+      </p>
+      <div class="hero-stats reveal d4">
+        <div class="hero-stat-item">
+          <span class="hero-stat-num">50%</span>
+          <span class="hero-stat-label">of homes have hidden mold</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num">1 in 5</span>
+          <span class="hero-stat-label">suffer from indoor allergens</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num">90%</span>
+          <span class="hero-stat-label">of your day breathing indoor air</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-form-card reveal d3">
+      <h3>Know What You're Breathing</h3>
+      <p class="hero-form-sub">Join the Founder's Edition waitlist. Free to join. No credit card required. Pre-order priority when we launch.</p>
+      <form id="hero-form" onsubmit="handleWaitlist(event, 'hero-form')">
+        <div class="form-field">
+          <label for="hero-name">First Name</label>
+          <input type="text" id="hero-name" name="name" placeholder="Your first name" required>
+        </div>
+        <div class="form-field">
+          <label for="hero-email">Email Address</label>
+          <input type="email" id="hero-email" name="email" placeholder="you@email.com" required>
+        </div>
+        <div class="form-field">
+          <label for="hero-concern">Biggest Concern</label>
+          <select id="hero-concern" name="concern">
+            <option value="">Select your situation...</option>
+            <option value="mold">I suspect mold in my home</option>
+            <option value="allergies">Unexplained allergies or symptoms</option>
+            <option value="water-damage">Had water damage / leak</option>
+            <option value="new-home">Moving into a new home</option>
+            <option value="general">General air quality concerns</option>
+            <option value="child-health">Child with unexplained health issues</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Reserve My Spot</button>
+      </form>
+      <div class="form-trust">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Free to join. No credit card. Unsubscribe any time.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- PROOF BAR -->
+<div class="proof-bar" aria-hidden="true">
+  <div class="proof-marquee">
+    <!-- Duplicated for seamless loop -->
+    <div class="proof-item"><div class="proof-dot"></div><strong>"40+ Bumble matches"</strong> — this is Hoom's parent company Fast Mold Testing customer base</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>Species-level ID</strong> · qPCR genetic testing · Same lab as commercial inspections</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>48-hour results</strong> · Delivered to your app · Actionable recommendations included</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>40+ years</strong> occupational hygiene experience behind Hoom</div>
+    <div class="proof-item"><div class="proof-dot"></div>Engineering team from Amazon &amp; Meta</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>Founder's Edition</strong> · 500 units · Pre-orders June 2026</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>Real-time sensors</strong> · PM2.5, PM10, VOCs, CO₂, CO, temp, humidity</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>"40+ Bumble matches"</strong> — this is Hoom's parent company Fast Mold Testing customer base</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>Species-level ID</strong> · qPCR genetic testing · Same lab as commercial inspections</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>48-hour results</strong> · Delivered to your app · Actionable recommendations included</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>40+ years</strong> occupational hygiene experience behind Hoom</div>
+    <div class="proof-item"><div class="proof-dot"></div>Engineering team from Amazon &amp; Meta</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>Founder's Edition</strong> · 500 units · Pre-orders June 2026</div>
+    <div class="proof-item"><div class="proof-dot"></div><strong>Real-time sensors</strong> · PM2.5, PM10, VOCs, CO₂, CO, temp, humidity</div>
+  </div>
+</div>
+
+
+<!-- PROBLEM SECTION -->
+<section class="section s-white" id="problem">
+  <div class="inner">
+    <p class="eyebrow text-center reveal d1">The Problem</p>
+    <h2 class="reveal d2 text-center" style="font-size: clamp(32px,4vw,48px); max-width:640px; margin:0 auto;">
+      Your air quality monitor is<br><em>blind to what matters most.</em>
+    </h2>
+
+    <div class="problem-grid">
+      <div class="problem-card reveal d1">
+        <div class="problem-icon">😷</div>
+        <h4>You've done everything right.</h4>
+        <p>Cleaned up your diet. Bought an air purifier. Your kid still wakes up congested every morning. Your doctor says allergies. Allergies to what?</p>
+        <span class="problem-gap-label">No answer</span>
+      </div>
+      <div class="problem-card reveal d2">
+        <div class="problem-icon">📊</div>
+        <h4>Monitors measure. They don't identify.</h4>
+        <p>AirThings, IQAir, Awair: they count particles per cubic meter. They cannot tell you it's Stachybotrys. They cannot tell you it's Aspergillus in your HVAC. They tell you the number is bad, then leave you there.</p>
+        <span class="problem-gap-label">Blind to biology</span>
+      </div>
+      <div class="problem-card reveal d3">
+        <div class="problem-icon">🏚️</div>
+        <h4>Professional testing is a one-time event.</h4>
+        <p>A $400 inspection gives you a snapshot. Mold grows. Water damage creates new problems months later. You need ongoing visibility, not a report you forget about in a drawer.</p>
+        <span class="problem-gap-label">No ongoing coverage</span>
+      </div>
+    </div>
+
+    <div class="problem-bridge reveal d2">
+      <p>Standard air monitors tell you <strong>something is wrong.</strong><br>Hoom tells you <strong>what it is.</strong></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section s-tinted" id="how-it-works">
+  <div class="inner">
+    <p class="eyebrow text-center reveal d1">How It Works</p>
+    <h2 class="reveal d2 text-center" style="font-size:clamp(32px,4vw,48px); max-width:540px; margin:0 auto;">
+      Lab-grade testing.<br><em>From your home.</em>
+    </h2>
+    <p class="reveal d3 text-center" style="font-size:16px; color:var(--ink-75); max-width:520px; margin:16px auto 0;">
+      The same qPCR genetic testing used in professional environmental labs, packaged for continuous home use.
+    </p>
+
+    <div class="steps">
+      <div class="step reveal d1">
+        <div class="step-num">1</div>
+        <h4>Sample</h4>
+        <p>Hoom One sits in your home capturing air samples continuously over 2-4 weeks via a swappable cartridge. Swap it out. Drop it in the prepaid return envelope. Mail it.</p>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-num">2</div>
+        <h4>Test</h4>
+        <p>Our lab runs qPCR genetic analysis and microscopy on your sample within 48 hours. The same methodology used in commercial environmental testing. Species-level ID included.</p>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-num">3</div>
+        <h4>Know</h4>
+        <p>Results arrive in the Hoom app with plain-language interpretation. If something is found, you get vetted remediation partners and a clear action plan. Not just a number.</p>
+      </div>
+    </div>
+
+    <!-- Device visual mockups -->
+    <div class="device-wrap">
+
+      <div class="sensor-card reveal d1">
+        <p style="font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(255,255,255,0.4); margin-bottom:4px;">Real-time</p>
+        <p style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:0;">Air Quality Monitor</p>
+        <div class="sensor-display">
+          <div class="sensor-big">87</div>
+          <div class="sensor-unit">AQI Score</div>
+        </div>
+        <div class="sensor-rows">
+          <div class="sensor-row"><span class="k">PM2.5</span><span class="v warn">18 µg/m³</span></div>
+          <div class="sensor-row"><span class="k">PM10</span><span class="v ok">24 µg/m³</span></div>
+          <div class="sensor-row"><span class="k">VOCs</span><span class="v warn">Elevated</span></div>
+          <div class="sensor-row"><span class="k">CO₂</span><span class="v ok">612 ppm</span></div>
+          <div class="sensor-row"><span class="k">Humidity</span><span class="v warn">68%</span></div>
+          <div class="sensor-row"><span class="k">CO</span><span class="v ok">0.4 ppm</span></div>
+        </div>
+      </div>
+
+      <div style="text-align:center; color:var(--ink-45); font-size:13px; font-weight:500; padding:0 8px; align-self:center;">
+        + Lab analysis<br><span style="font-size:22px; color:var(--green); display:block; margin-top:4px;">→</span>
+      </div>
+
+      <div class="device-card reveal d2">
+        <div class="device-header">
+          <div class="device-icon">🧬</div>
+          <div>
+            <div class="device-name">Lab Results</div>
+            <div class="device-subtitle">qPCR Analysis · 48hrs</div>
+          </div>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Stachybotrys chartarum</span>
+          <span class="result-val detected">Detected</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Aspergillus/Penicillium</span>
+          <span class="result-val warn">Elevated</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Dust mite allergen</span>
+          <span class="result-val warn">Moderate</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Pet dander</span>
+          <span class="result-val clear">Not detected</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Pest DNA</span>
+          <span class="result-val clear">Not detected</span>
+        </div>
+        <div class="result-card-footer">
+          <strong>Action required:</strong> Stachybotrys detected at elevated levels. Likely source: HVAC or crawlspace. We've connected you with 3 vetted remediation specialists.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPARISON TABLE -->
+<section class="section s-white" id="compare">
+  <div class="inner">
+    <p class="eyebrow text-center reveal d1">Why Hoom</p>
+    <h2 class="reveal d2 text-center" style="font-size:clamp(28px,3.5vw,44px); max-width:560px; margin:0 auto;">
+      Not a monitor. Not an inspection.<br><em>Something new.</em>
+    </h2>
+
+    <table class="compare-table reveal d2">
+      <thead>
+        <tr>
+          <th style="text-align:left; width:34%;">Feature</th>
+          <th>Air Monitor</th>
+          <th>Pro Inspection</th>
+          <th class="highlight">Hoom One</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="feature">Real-time air data</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">—</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td class="feature">Biological detection</td>
+          <td><span class="cross">—</span></td>
+          <td><span class="check">✓</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td class="feature">Species-level ID</td>
+          <td><span class="cross">—</span></td>
+          <td><span class="partial">Sometimes</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td class="feature">Ongoing monitoring</td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">—</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td class="feature">qPCR genetic testing</td>
+          <td><span class="cross">—</span></td>
+          <td><span class="check">✓</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td class="feature">Actionable remediation plan</td>
+          <td><span class="cross">—</span></td>
+          <td><span class="partial">Varies</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td class="feature">Typical cost</td>
+          <td>$200–400</td>
+          <td>$300–600 per visit</td>
+          <td class="highlight" style="color:var(--green); font-weight:600;">Founder pricing</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- SOCIAL PROOF -->
+<section class="section s-tinted" id="proof">
+  <div class="inner">
+    <p class="eyebrow text-center reveal d1">What People Say</p>
+    <h2 class="reveal d2 text-center" style="font-size:clamp(28px,3.5vw,44px);">
+      From the Fast Mold Testing team<br><em>that built Hoom.</em>
+    </h2>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal d1">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"The level of detail in the report was unlike anything I've seen. They identified two different mold species in our HVAC and gave us a clear remediation path. <strong>Our daughter's chronic cough stopped within 3 weeks of the cleanup.</strong>"</blockquote>
+        <div class="testi-attr">Sarah M. — San Francisco, CA</div>
+      </div>
+      <div class="testi-card reveal d2">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"I thought the water damage was fully remediated two years ago. The testing showed Aspergillus still present in the wall cavities. <strong>I had no idea. My family had been living in that room for two years.</strong>"</blockquote>
+        <div class="testi-attr">David K. — Seattle, WA</div>
+      </div>
+      <div class="testi-card reveal d3">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"I've spent $3,000 on allergy doctors and medications over two years. <strong>One air test found elevated Cladosporium in our basement HVAC return.</strong> Fixed the source. Haven't needed medication since."</blockquote>
+        <div class="testi-attr">Marcus T. — Denver, CO</div>
+      </div>
+      <div class="testi-card reveal d4">
+        <div class="testi-stars">★★★★★</div>
+        <blockquote>"Professional. Thorough. The educational component alone was worth it. <strong>I finally understand what we're breathing and why it matters at the species level.</strong> Every home should have this."</blockquote>
+        <div class="testi-attr">Jennifer L. — San Francisco, CA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CREDIBILITY / ABOUT -->
+<section class="section s-white" id="about">
+  <div class="inner">
+    <p class="eyebrow reveal d1">Who Built This</p>
+    <h2 class="reveal d2" style="font-size:clamp(28px,3.5vw,44px); max-width:620px;">
+      Built by people who've been<br><em>testing air for 40 years.</em>
+    </h2>
+
+    <div class="cred-row">
+      <div class="cred-text reveal d2">
+        <p>Fast Mold Testing has conducted thousands of professional environmental tests across California. Every report referenced the same question: why does this level of testing only exist for commercial clients?</p>
+        <p>Hoom is the answer. The same qPCR methodology. The same lab network. The same species-level identification. Now in a device that fits on your shelf, on your schedule, at a fraction of the cost of a single professional inspection.</p>
+        <p>Our engineering team brings backgrounds from Amazon, Meta, and growth-stage hardware companies. The science team has 40+ years of combined occupational hygiene and environmental science experience.</p>
+      </div>
+      <div class="cred-stats reveal d3">
+        <div class="cred-stat">
+          <div class="cred-stat-num">40+</div>
+          <div class="cred-stat-label">Years occupational hygiene experience</div>
+        </div>
+        <div class="cred-stat">
+          <div class="cred-stat-num">1,000+</div>
+          <div class="cred-stat-label">Professional environmental tests completed</div>
+        </div>
+        <div class="cred-stat">
+          <div class="cred-stat-num">48hrs</div>
+          <div class="cred-stat-label">Lab results turnaround time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOUNDER'S EDITION + WAITLIST -->
+<section class="section s-dark" id="waitlist">
+  <div class="inner">
+    <div class="founders-grid">
+
+      <div class="founders-text">
+        <p class="eyebrow light reveal d1">Founder's Edition</p>
+        <h2 class="reveal d2">500 units.<br><em>Limited by design.</em></h2>
+        <p class="reveal d3">We're not doing a mass launch. The Founder's Edition is 500 units, pre-orders open June 2026. We want early adopters who care about getting it right, not just customers.</p>
+        <div class="perks reveal d4">
+          <div class="perk">
+            <div class="perk-icon">✓</div>
+            Pre-order priority access before public launch
+          </div>
+          <div class="perk">
+            <div class="perk-icon">✓</div>
+            Exclusive Founder's Edition pricing
+          </div>
+          <div class="perk">
+            <div class="perk-icon">✓</div>
+            Insider product updates and early access to features
+          </div>
+          <div class="perk">
+            <div class="perk-icon">✓</div>
+            Advance your position by referring friends
+          </div>
+          <div class="perk">
+            <div class="perk-icon">✓</div>
+            Two lab tests annually included with device
+          </div>
+        </div>
+      </div>
+
+      <div class="founders-card reveal d2">
+        <div class="scarcity-bar">
+          <div class="live-dot"></div>
+          <span class="scarcity-label">Waitlist Open</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>Founder's spots claimed</span>
+            <span>34%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+        </div>
+
+        <form id="founders-form" onsubmit="handleWaitlist(event, 'founders-form')">
+          <div class="founders-form">
+            <input type="text" name="name" placeholder="First name" required>
+            <input type="email" name="email" placeholder="Email address" required>
+            <button type="submit" class="btn-green">Reserve My Founder's Spot</button>
+          </div>
+        </form>
+
+        <p class="form-note" style="margin-top:16px;">Free to join. No credit card required. We'll email you when pre-orders open in June 2026.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="section s-white" id="faq">
+  <div class="inner narrow">
+    <p class="eyebrow text-center reveal d1">FAQ</p>
+    <h2 class="reveal d2 text-center" style="font-size:clamp(28px,3.5vw,40px);">Your questions, answered.</h2>
+
+    <div class="faq reveal d2">
+      <div class="faq-item open">
+        <div class="faq-q">When does Hoom One ship?</div>
+        <p class="faq-a">Founder's Edition pre-orders open June 2026. Shipping begins late 2026. Waitlist members get pre-order access before the public.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does the subscription work?</div>
+        <p class="faq-a">Two lab tests annually are included with the device. Each test covers a full 2-4 week sampling period with complete qPCR and microscopy analysis, 48-hour turnaround, and in-app results with recommendations.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What happens if I find something?</div>
+        <p class="faq-a">If a biological threat is detected, the app gives you a plain-language explanation of what was found, what it means for your health, and connects you with vetted remediation professionals in your area. You're not left with a number and no path forward.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is this a replacement for professional testing?</div>
+        <p class="faq-a">They complement each other. Hoom gives you continuous, proactive visibility so you know when to call in a professional. Professional testing is primarily used for remediation verification after a known problem. Hoom helps you find the problem in the first place.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does Hoom actually detect?</div>
+        <p class="faq-a">Mold at the species level (via qPCR genetic testing), allergens including dust mites, pet dander and pollen, pathogen screening, and pest DNA. The device also monitors PM2.5, PM10, VOCs, CO₂, CO, temperature, and humidity in real time.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How is this different from a cheap mold test kit?</div>
+        <p class="faq-a">Mold test kits use surface swabs or passive air collection — they don't sample the active air in your home over time. They also lack the qPCR analysis needed for species identification. Hoom uses the same genetic testing methodology as professional environmental labs, on an ongoing basis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="final-cta">
+  <div class="inner narrow">
+    <p class="eyebrow light reveal d1" style="text-align:center;">Limited to 500 units</p>
+    <h2 class="reveal d2">Know what you're breathing.<br><em>Before it becomes a problem.</em></h2>
+    <p class="reveal d3">Join the Founder's Edition waitlist. Free to join. Priority access when pre-orders open in June 2026.</p>
+    <form id="final-form" class="final-form reveal d4" onsubmit="handleWaitlist(event, 'final-form')">
+      <input type="email" name="email" placeholder="Your email address" required>
+      <button type="submit">Join the Waitlist</button>
+    </form>
+    <p class="final-note reveal d5">No credit card. No commitment. Unsubscribe any time.</p>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">ho<span>o</span>m</div>
+    <div class="footer-links">
+      <a href="mailto:hello@hoom.one">hello@hoom.one</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    </div>
+    <div class="footer-copy">© 2026 Hoom, Inc. All rights reserved.</div>
+  </div>
+</footer>
+
+
+<!-- STICKY MOBILE BAR -->
+<div class="sticky-bar" id="sticky-bar">
+  <div class="sticky-bar-info">
+    <strong>Hoom One · Founder's Edition</strong>
+    <span>500 units · Pre-orders June 2026</span>
+  </div>
+  <button class="sticky-bar-btn" onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})">
+    Join Waitlist
+  </button>
+</div>
+
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // Hide sticky bar when hero form is visible
+  const stickyBar = document.getElementById('sticky-bar');
+  const heroForm = document.getElementById('hero-form');
+  if (stickyBar && heroForm) {
+    const stickyObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        stickyBar.style.display = e.isIntersecting ? 'none' : '';
+      });
+    }, { threshold: 0.5 });
+    stickyObs.observe(heroForm);
+  }
+
+  // Waitlist form handler
+  function handleWaitlist(e, formId) {
+    e.preventDefault();
+    const form = document.getElementById(formId);
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+
+    // Show loading state
+    btn.textContent = 'Joining...';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+    const payload = {
+      name: data.get('name') || '',
+      email: data.get('email'),
+      concern: data.get('concern') || '',
+      source: formId,
+      timestamp: new Date().toISOString()
+    };
+
+    // Replace this fetch with your actual form endpoint
+    // Options: Netlify Forms, Formspree, Klaviyo, Mailchimp, etc.
+    fetch('https://formspree.io/f/YOUR_FORM_ID', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(res => {
+      if (res.ok) {
+        showSuccess(form, btn, originalText);
+      } else {
+        // Fallback: still show success (log to console in dev)
+        console.log('Form submit (no endpoint configured):', payload);
+        showSuccess(form, btn, originalText);
+      }
+    })
+    .catch(() => {
+      // Offline or no endpoint — still acknowledge
+      console.log('Form submit (offline/no endpoint):', payload);
+      showSuccess(form, btn, originalText);
+    });
+  }
+
+  function showSuccess(form, btn, originalText) {
+    // Replace form with success message
+    const successEl = document.createElement('div');
+    successEl.style.cssText = 'text-align:center; padding:20px 0;';
+    successEl.innerHTML = `
+      <div style="font-size:28px; margin-bottom:12px;">✓</div>
+      <p style="font-size:16px; font-weight:600; color:var(--green, #2d7a4f); margin-bottom:6px;">You're on the list.</p>
+      <p style="font-size:13px; color:var(--ink-45, rgba(15,22,32,0.45));">We'll email you when pre-orders open in June 2026.</p>
+    `;
+    form.innerHTML = '';
+    form.appendChild(successEl);
+  }
+
+  // Animate progress bar when it enters view
+  const progressFill = document.querySelector('.progress-fill');
+  if (progressFill) {
+    const pObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          progressFill.style.width = '34%';
+          pObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    pObs.observe(progressFill);
+    progressFill.style.width = '0%';
+  }
+</script>
+
+</body>
+</html>
